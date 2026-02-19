@@ -1,0 +1,464 @@
+/* =========================================
+   1. IMPORTACIÓN DE FUENTES Y VARIABLES
+   ========================================= */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Poppins:wght@300;400;600&display=swap');
+
+:root {
+    /* Paleta de Colores "Cyber Cinema" */
+    --bg-dark: #0f172a;
+    --bg-darker: #020617;
+    --card-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    
+    /* Colores de Acento (Gradientes) */
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --accent-color: #ec4899; /* Rosa neón */
+    --success-color: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+
+    /* Sombras y Brillos */
+    --neon-glow: 0 0 15px rgba(168, 85, 247, 0.5);
+    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    
+    /* Transiciones */
+    --transition-fast: all 0.3s ease;
+    --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* =========================================
+   2. ESTILOS GENERALES Y RESET
+   ========================================= */
+body {
+    background-color: var(--bg-dark);
+    /* Fondo animado sutil */
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(236, 72, 153, 0.15) 0%, transparent 40%);
+    color: var(--text-main);
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Personalización de Scrollbar (Webkit) */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* =========================================
+   3. NAVBAR (BARRA DE NAVEGACIÓN)
+   ========================================= */
+.navbar {
+    background: rgba(15, 23, 42, 0.85) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 0;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1.5rem;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.navbar-brand i {
+    color: #a855f7; /* Fallback icon color */
+    margin-right: 8px;
+}
+
+/* Botones del Navbar */
+.navbar .btn {
+    border-radius: 50px;
+    padding: 0.5rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    border: none;
+    transition: var(--transition-bounce);
+}
+
+.navbar #btnLogin {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.navbar #btnLogin:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+}
+
+.navbar #btnAgregar {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--success-color);
+    border: 1px solid var(--success-color);
+}
+
+.navbar #btnAgregar:hover {
+    background: var(--success-color);
+    color: white;
+}
+
+/* =========================================
+   4. LOGIN & REGISTRO (CENTRAL CARD)
+   ========================================= */
+.login-container {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.login-card {
+    background: var(--card-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 3rem;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: var(--card-shadow);
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.login-card h2 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: white;
+}
+
+/* Tabs de navegación (Login/Registro) */
+.nav-tabs {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-tabs .nav-link {
+    color: var(--text-muted);
+    border: none;
+    font-weight: 500;
+    transition: var(--transition-fast);
+}
+
+.nav-tabs .nav-link:hover {
+    color: white;
+    background: transparent;
+}
+
+.nav-tabs .nav-link.active {
+    background: transparent;
+    color: #a855f7;
+    border-bottom: 2px solid #a855f7;
+}
+
+/* Inputs del Formulario */
+.form-control, .form-select {
+    background-color: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: white;
+    border-radius: 10px;
+    padding: 0.7rem 1rem;
+    transition: var(--transition-fast);
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(15, 23, 42, 0.9);
+    border-color: #a855f7;
+    box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.1);
+    color: white;
+}
+
+/* Placeholder color fix */
+.form-control::placeholder {
+    color: rgba(255, 255, 255, 0.3);
+}
+
+/* Botones de Formulario */
+.login-card .btn-primary, 
+.login-card .btn-success {
+    background: var(--primary-gradient);
+    border: none;
+    padding: 0.8rem;
+    border-radius: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-top: 1rem;
+    transition: var(--transition-bounce);
+}
+
+.login-card .btn-primary:hover,
+.login-card .btn-success:hover {
+    filter: brightness(1.2);
+    transform: scale(1.02);
+}
+
+/* =========================================
+   5. CONTENIDO PRINCIPAL (DASHBOARD)
+   ========================================= */
+
+/* Área de Búsqueda */
+#mainContent .container {
+    animation: fadeIn 1s ease-in;
+}
+
+#inputBuscar {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2394a3b8' class='bi bi-search' viewBox='0 0 16 16'%3E%3Cpath d='M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 15px center;
+    padding-left: 45px;
+}
+
+/* Títulos de Sección */
+h4 {
+    position: relative;
+    display: inline-block;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+}
+
+h4::after {
+    content: '';
+    position: absolute;
+    width: 50%;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background: var(--primary-gradient);
+    border-radius: 2px;
+}
+
+/* =========================================
+   6. SLIDER DE PELÍCULAS (CAROUSEL)
+   ========================================= */
+.slider-container {
+    position: relative;
+    padding: 0 40px; /* Espacio para flechas */
+}
+
+.carousel-movies {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 20px 5px; /* Padding vertical para hover effects */
+}
+
+/* Ocultar barra scroll del slider pero mantener funcionalidad */
+.carousel-movies::-webkit-scrollbar {
+    height: 5px;
+}
+.carousel-movies::-webkit-scrollbar-track {
+    background: transparent;
+}
+.carousel-movies::-webkit-scrollbar-thumb {
+    background: rgba(168, 85, 247, 0.3);
+}
+
+.slider-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    border: 1px solid rgba(255,255,255,0.2);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 10;
+    transition: var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.slider-btn:hover {
+    background: var(--accent-color);
+    border-color: var(--accent-color);
+}
+
+.slider-btn.prev { left: 0; }
+.slider-btn.next { right: 0; }
+
+/* =========================================
+   7. TARJETAS DE PELÍCULAS (GRID Y SLIDER)
+   NOTA: Asegúrate de que tu JS genere estas clases
+   ========================================= */
+.card-movie {
+    background: var(--card-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: var(--transition-bounce);
+    position: relative;
+    cursor: pointer;
+    min-width: 200px; /* Para el slider */
+}
+
+/* Efecto Hover en la tarjeta completa */
+.card-movie:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+    border-color: rgba(168, 85, 247, 0.4);
+}
+
+/* Imagen de la película */
+.card-movie img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card-movie:hover img {
+    transform: scale(1.1); /* Zoom suave */
+}
+
+/* Cuerpo de la tarjeta */
+.card-movie-body {
+    padding: 1rem;
+    background: linear-gradient(to top, #0f172a 0%, rgba(15, 23, 42, 0.8) 100%);
+    position: relative;
+    z-index: 2;
+}
+
+.card-movie-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white;
+}
+
+.card-movie-info {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.badge-rating {
+    background: rgba(255, 193, 7, 0.2);
+    color: #ffc107;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    border: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+/* Botones de acción dentro de la card (Editar/Eliminar) */
+.card-actions {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    opacity: 0;
+    transition: var(--transition-fast);
+}
+
+.card-movie:hover .card-actions {
+    opacity: 1;
+}
+
+/* =========================================
+   8. MODALES (VENTANAS EMERGENTES)
+   ========================================= */
+.modal-content {
+    background: #1e293b; /* Color sólido para el modal */
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    color: var(--text-main);
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.modal img {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+#detallesTitulo {
+    font-weight: 700;
+    color: #a855f7;
+}
+
+/* =========================================
+   9. UTILIDADES Y ANIMACIONES
+   ========================================= */
+
+/* Alertas */
+.alert-info {
+    background: rgba(3, 169, 244, 0.1);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    border-radius: 12px;
+}
+
+/* Animación Fade In Up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 40px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .login-card {
+        padding: 2rem;
+    }
+    
+    .card-movie img {
+        height: 250px;
+    }
+    
+    h4 {
+        font-size: 1.2rem;
+    }
+}
